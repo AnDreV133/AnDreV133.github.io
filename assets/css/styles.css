@@ -2516,12 +2516,15 @@ section[id] {
   background: rgba(6, 8, 11, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  visibility: hidden;
   transform: translateY(120%);
-  transition: transform 0.3s var(--ease);
+  transition: transform 0.3s var(--ease), visibility 0s linear 0.3s;
 }
 
 .mobile-cta.is-visible {
+  visibility: visible;
   transform: translateY(0);
+  transition: transform 0.3s var(--ease), visibility 0s;
 }
 
 .mobile-cta .btn {
