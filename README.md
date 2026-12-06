@@ -94,11 +94,11 @@ https://t.me/your_bot?start=landing_final
 
 ### Название и домен
 
+Домен лендинга — **photoqualybot.ru**. Он уже прописан в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (`index.html`), `robots.txt`, `sitemap.xml` и в файле `CNAME`.
+
 Перед публикацией замените:
 
 - `PhotoQualy` и `PQ` — в `index.html`, `favicon.svg`, `og-cover.jpg` (при необходимости);
-- `https://example.com/` — в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`;
-- `https://example.com` — в `robots.txt` и `sitemap.xml`;
 - `@photoqualy_bot` — в футере.
 
 ### Яндекс.Метрика
@@ -141,7 +141,7 @@ npm run deploy
 3. Укажите ветку `gh-pages` и папку `/ (root)`.
 4. Сохраните. Сайт появится по адресу `https://USER.github.io/REPO/`.
 
-Если нужен свой домен, создайте файл `CNAME` в корне проекта — `build.mjs` скопирует его в `dist/`, а `deploy.mjs` отправит в `gh-pages`. После этого добавьте домен в настройках Pages.
+Домен `photoqualybot.ru` закреплён файлом `CNAME` в корне проекта — `build.mjs` копирует его в `dist/`, а `deploy.mjs` отправляет в `gh-pages`. В GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и настройте DNS (A-записи на IP GitHub Pages либо CNAME на `USER.github.io`).
 
 ### Пуш в GitHub
 
@@ -166,7 +166,7 @@ git push -u origin dev
 - [ ] Вставить ID Яндекс.Метрики и создать цели.
 - [ ] Заменить демо-фото на реальные пары «до / после».
 - [ ] Обновить метрики в `scenes` и в блоках страницы на реальные.
-- [ ] Заменить домен в canonical, OG, `robots.txt`, `sitemap.xml`.
+- [x] Домен `photoqualybot.ru` прописан в canonical, OG, `robots.txt`, `sitemap.xml` и `CNAME`.
 - [ ] Проверить, что API-домен в примерах кода существует (или убрать примеры до запуска).
 - [ ] Добавить политику конфиденциальности / согласие на обработку данных, если требуется.
 - [ ] Проверить страницу на телефоне: шапка, sticky CTA, слайдер, горизонтальный скролл цепочки API.
