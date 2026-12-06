@@ -63,7 +63,6 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(900px 600px at 80% -10%, rgba(198, 255, 74, 0.07), transparent 60%),
     radial-gradient(700px 500px at 0% 30%, rgba(92, 225, 255, 0.05), transparent 60%),
     var(--bg);
 }
@@ -438,15 +437,30 @@ h3 {
 
 .hero__glow {
   position: absolute;
-  top: -180px;
-  right: -180px;
+  top: -170px;
+  right: -170px;
   z-index: -1;
-  width: 620px;
-  height: 620px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(198, 255, 74, 0.14), transparent 65%);
-  filter: blur(20px);
+  width: min(820px, 110vw);
+  height: 760px;
+  background:
+    repeating-linear-gradient(
+      116deg,
+      transparent 0 22px,
+      rgba(56, 120, 46, 0.62) 22px 27px,
+      transparent 27px 52px
+    ),
+    repeating-linear-gradient(
+      64deg,
+      transparent 0 36px,
+      rgba(30, 74, 28, 0.55) 36px 42px,
+      transparent 42px 82px
+    );
+  filter: blur(14px);
+  opacity: 0.9;
+  transform: rotate(-7deg) scale(1.04);
   pointer-events: none;
+  mask-image: radial-gradient(ellipse 68% 62% at 55% 45%, #000 25%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 55% 45%, #000 25%, transparent 76%);
 }
 
 .hero__grid {
@@ -709,6 +723,31 @@ h3 {
   object-fit: cover;
 }
 
+.bubble__grid--captioned {
+  gap: 4px;
+}
+
+.bubble__grid--captioned figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bubble__grid--captioned img {
+  height: 46px;
+  border-radius: 6px 6px 0 0;
+}
+
+.bubble__grid--captioned figcaption {
+  padding: 2px 0 3px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.46rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
 .bubble__more {
   position: absolute;
   right: 4px;
@@ -746,6 +785,19 @@ h3 {
   font-weight: 500;
 }
 
+.bubble--summary {
+  padding: 8px 10px;
+}
+
+.bubble p.bubble__summary-label {
+  margin-bottom: 5px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .file {
   display: flex;
   align-items: center;
@@ -774,6 +826,17 @@ h3 {
   font-size: 0.55rem;
 }
 
+.file-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.file-stack .file img {
+  width: 34px;
+  height: 34px;
+}
+
 .tg__input {
   display: flex;
   align-items: center;
@@ -796,12 +859,11 @@ h3 {
   border-radius: 50%;
   background: var(--lime);
   color: #0a0d10;
-  transform: rotate(-45deg);
 }
 
 .tg__send .icon {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Плавающие карточки */
@@ -992,6 +1054,14 @@ section[id] {
 .split {
   display: grid;
   gap: 42px;
+}
+
+.split.split--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.split--solo .split__copy {
+  max-width: 760px;
 }
 
 .feature-list {
@@ -2412,9 +2482,7 @@ section[id] {
   overflow: hidden;
   border: 1px solid rgba(198, 255, 74, 0.22);
   border-radius: 28px;
-  background:
-    radial-gradient(600px 300px at 50% 0%, rgba(198, 255, 74, 0.1), transparent 70%),
-    linear-gradient(180deg, #0d131b, #080c11);
+  background: linear-gradient(180deg, #0d131b, #080c11);
   box-shadow: var(--shadow);
 }
 
@@ -2432,15 +2500,29 @@ section[id] {
 
 .final-cta__glow {
   position: absolute;
-  top: -120px;
+  top: -130px;
   left: 50%;
-  width: 420px;
-  height: 260px;
-  border-radius: 50%;
-  background: rgba(198, 255, 74, 0.16);
-  filter: blur(80px);
-  transform: translateX(-50%);
+  width: 580px;
+  height: 320px;
+  background:
+    repeating-linear-gradient(
+      116deg,
+      transparent 0 22px,
+      rgba(56, 120, 46, 0.5) 22px 27px,
+      transparent 27px 52px
+    ),
+    repeating-linear-gradient(
+      64deg,
+      transparent 0 34px,
+      rgba(30, 74, 28, 0.42) 34px 39px,
+      transparent 39px 78px
+    );
+  filter: blur(24px);
+  opacity: 0.7;
+  transform: translateX(-50%) rotate(-4deg);
   pointer-events: none;
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, #000 20%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 50%, #000 20%, transparent 76%);
 }
 
 .final-cta__panel > *:not(.final-cta__grid, .final-cta__glow) {

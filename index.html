@@ -145,10 +145,6 @@
               <span>Открыть бота в Telegram</span>
               <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn--quiet" href="#result" data-goal="anchor_click" data-placement="hero_result">
-              Посмотреть результат
-              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-down"/></svg>
-            </a>
           </div>
 
           <ul class="hero__notes" aria-label="Ключевые преимущества">
@@ -181,37 +177,64 @@
                     Привет! Пришли фото — верну обработанные и покажу метрики.
                   </div>
 
-                  <div class="bubble bubble--out">
-                    <div class="file">
-                      <img src="assets/img/scene-portrait.svg" alt="" width="44" height="44" loading="eager">
-                      <span class="file__meta">
-                        <strong>IMG_4821.jpg</strong>
-                        <small>24 МБ · 6000×4000</small>
-                      </span>
+                  <div class="bubble bubble--out bubble--wide">
+                    <div class="file-stack">
+                      <div class="file">
+                        <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                        <span class="file__meta">
+                          <strong>IMG_4821.jpg</strong>
+                          <small>24 МБ · 6000×4000</small>
+                        </span>
+                      </div>
+                      <div class="file">
+                        <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                        <span class="file__meta">
+                          <strong>IMG_4822.jpg</strong>
+                          <small>22 МБ · 6000×4000</small>
+                        </span>
+                      </div>
+                      <div class="file">
+                        <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                        <span class="file__meta">
+                          <strong>IMG_4823.jpg</strong>
+                          <small>19 МБ · 5000×3333</small>
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   <div class="bubble bubble--in bubble--wide">
-                    <p>Готово: 12 из 12 прошли quality gate.</p>
-                    <div class="bubble__grid">
-                      <img src="assets/img/scene-portrait.svg" alt="" width="120" height="90" loading="eager">
-                      <img src="assets/img/scene-landscape.svg" alt="" width="120" height="90" loading="eager">
-                      <img src="assets/img/scene-product.svg" alt="" width="120" height="90" loading="eager">
-                      <span class="bubble__more">+9</span>
+                    <p>Готово: 3 из 3 прошли quality gate.</p>
+                    <div class="bubble__grid bubble__grid--captioned">
+                      <figure>
+                        <img src="assets/img/scene-portrait.svg" alt="" width="120" height="90" loading="eager">
+                        <figcaption>8.4 МБ</figcaption>
+                      </figure>
+                      <figure>
+                        <img src="assets/img/scene-landscape.svg" alt="" width="120" height="90" loading="eager">
+                        <figcaption>7.9 МБ</figcaption>
+                      </figure>
+                      <figure>
+                        <img src="assets/img/scene-product.svg" alt="" width="120" height="90" loading="eager">
+                        <figcaption>9.1 МБ</figcaption>
+                      </figure>
                     </div>
+                  </div>
+
+                  <div class="bubble bubble--in bubble--wide bubble--summary">
+                    <p class="bubble__summary-label">Среднее по 3 файлам</p>
                     <div class="bubble__metrics">
+                      <span><b>Время</b> 4.2 с</span>
                       <span><b>PSNR</b> 34.8 dB</span>
                       <span><b>SSIM</b> 0.987</span>
                     </div>
                   </div>
-
-                  <div class="bubble bubble--out bubble--short">Отправляй клиенту.</div>
                 </div>
 
                 <div class="tg__input" aria-hidden="true">
                   <span>Сообщение</span>
                   <span class="tg__send">
-                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
                   </span>
                 </div>
               </div>
@@ -270,7 +293,7 @@
           </p>
         </div>
 
-        <div class="split">
+        <div class="split split--solo">
           <div class="split__copy">
             <ul class="feature-list">
               <li>
@@ -302,6 +325,7 @@
             </div>
           </div>
 
+          <!-- Скрыто: пример Mini App
           <div class="split__visual">
             <div class="workspace" aria-hidden="true">
               <div class="workspace__top">
@@ -378,6 +402,7 @@
               Один диалог — весь заказ
             </div>
           </div>
+          -->
         </div>
       </div>
     </section>
