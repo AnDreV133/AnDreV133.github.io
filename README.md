@@ -134,14 +134,16 @@ npm run deploy:dry
 npm run deploy
 ```
 
-После первого деплоя:
+Сайт уже опубликован: **https://andrev133.github.io/** (репозиторий `AnDreV133/AnDreV133.github.io`, источник Pages — ветка `gh-pages`, папка `/ (root)`).
+
+После первого деплоя в новом репозитории:
 
 1. Откройте репозиторий на GitHub → **Settings → Pages**.
 2. В разделе **Build and deployment** выберите **Deploy from a branch**.
 3. Укажите ветку `gh-pages` и папку `/ (root)`.
-4. Сохраните. Сайт появится по адресу `https://USER.github.io/REPO/`.
+4. Сохраните. Сайт появится по адресу `https://USER.github.io/`.
 
-Пока домен не настроен, сайт работает по адресу `https://USER.github.io/REPO/`. Когда DNS будет готов: переименуйте `CNAME.pending` → `CNAME`, выполните `npm run deploy`, затем в GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и включите HTTPS. `build.mjs` скопирует `CNAME` в `dist/`, а `deploy.mjs` отправит его в `gh-pages`.
+Пока домен не настроен, сайт работает по адресу `https://andrev133.github.io/`. Когда DNS будет готов: переименуйте `CNAME.pending` → `CNAME`, выполните `npm run deploy`, затем в GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и включите HTTPS. `build.mjs` скопирует `CNAME` в `dist/`, а `deploy.mjs` отправит его в `gh-pages`.
 
 ### Пуш в GitHub
 
