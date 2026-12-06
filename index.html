@@ -203,31 +203,38 @@
                     </div>
                   </div>
 
-                  <div class="bubble bubble--in bubble--wide">
-                    <p>Готово: 3 из 3 прошли quality gate.</p>
-                    <div class="bubble__grid bubble__grid--captioned">
-                      <figure>
-                        <img src="assets/img/scene-portrait.svg" alt="" width="120" height="90" loading="eager">
-                        <figcaption>8.4 МБ</figcaption>
-                      </figure>
-                      <figure>
-                        <img src="assets/img/scene-landscape.svg" alt="" width="120" height="90" loading="eager">
-                        <figcaption>7.9 МБ</figcaption>
-                      </figure>
-                      <figure>
-                        <img src="assets/img/scene-product.svg" alt="" width="120" height="90" loading="eager">
-                        <figcaption>9.1 МБ</figcaption>
-                      </figure>
+                  <div class="bubble bubble--in bubble--file">
+                    <div class="file">
+                      <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_4821_done.jpg</strong>
+                        <small>8.4 МБ · 6000×4000</small>
+                      </span>
                     </div>
                   </div>
 
-                  <div class="bubble bubble--in bubble--wide bubble--summary">
-                    <p class="bubble__summary-label">Среднее по 3 файлам</p>
-                    <div class="bubble__metrics">
-                      <span><b>Время</b> 4.2 с</span>
-                      <span><b>PSNR</b> 34.8 dB</span>
-                      <span><b>SSIM</b> 0.987</span>
+                  <div class="bubble bubble--in bubble--file">
+                    <div class="file">
+                      <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_4822_done.jpg</strong>
+                        <small>7.9 МБ · 6000×4000</small>
+                      </span>
                     </div>
+                  </div>
+
+                  <div class="bubble bubble--in bubble--file">
+                    <div class="file">
+                      <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_4823_done.jpg</strong>
+                        <small>9.1 МБ · 5000×3333</small>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="bubble bubble--in bubble--wide">
+                    Готово: 3 из 3 прошли quality gate. Среднее по файлам: 4.2 с, PSNR 34.8 dB, SSIM 0.987.
                   </div>
                 </div>
 
@@ -297,10 +304,10 @@
           <div class="split__copy">
             <ul class="feature-list">
               <li>
-                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
                 <div>
-                  <h3>Клиенты и заказы</h3>
-                  <p>Каждый диалог — отдельная папка. История, статусы и файлы не теряются между чатами.</p>
+                  <h3>Хэштеги вместо папок</h3>
+                  <p>Клиенты, заказы и статусы помечаются #хэштегами — нужный диалог и файлы находятся поиском по чату. Отдельных папок нет.</p>
                 </div>
               </li>
               <li>
@@ -314,7 +321,7 @@
                 <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
                 <div>
                   <h3>Результат рядом с исходником</h3>
-                  <p>Сравнивайте «до / после» и смотрите метрики прямо в переписке — без отдельных отчётов.</p>
+                  <p>Исходник и готовые файлы остаются в одном чате — вместе с метриками, без отдельных отчётов.</p>
                 </div>
               </li>
             </ul>
@@ -548,7 +555,8 @@
           <h2 id="result-title">До и после. Без магии — с метриками.</h2>
           <p class="section__lead">
             Потяните ползунок: слева — исходник, справа — результат после цепочки.
-            Для каждой пары бот считает PSNR и SSIM и отправляет их вместе с файлами.
+            Это демонстрационный блок лендинга, а не функция бота: в чате вы получаете
+            готовые файлы и метрики.
           </p>
         </div>
 
@@ -611,17 +619,17 @@
         </div>
 
         <div class="pipeline" aria-label="Пример цепочки обработки">
-          <span class="pipeline__step"><b>01</b> UPLOAD</span>
+          <span class="pipeline__step pipeline__step--s1"><b>01</b> UPLOAD</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <span class="pipeline__step"><b>02</b> NORMALIZE</span>
+          <span class="pipeline__step pipeline__step--s2"><b>02</b> NORMALIZE</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <span class="pipeline__step"><b>03</b> DENOISE</span>
+          <span class="pipeline__step pipeline__step--s3"><b>03</b> DENOISE</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <span class="pipeline__step"><b>04</b> COLOR</span>
+          <span class="pipeline__step pipeline__step--s4"><b>04</b> COLOR</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <span class="pipeline__step"><b>05</b> SHARPEN</span>
+          <span class="pipeline__step pipeline__step--s5"><b>05</b> SHARPEN</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
-          <span class="pipeline__step pipeline__step--gate"><b>06</b> METRICS GATE</span>
+          <span class="pipeline__step pipeline__step--s6"><b>06</b> METRICS GATE</span>
           <span class="pipeline__arrow" aria-hidden="true">→</span>
           <span class="pipeline__step pipeline__step--tg"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> TELEGRAM</span>
         </div>
@@ -647,7 +655,7 @@
                 <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg></span>
                 <div>
                   <h3>Доставка в Telegram</h3>
-                  <p>Результат приходит клиенту в чат или в вашу папку — без отдельного интерфейса.</p>
+                  <p>Результат приходит клиенту в чат или на ваш сервер — без отдельного интерфейса.</p>
                 </div>
               </li>
             </ul>
