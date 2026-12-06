@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Демонстрационный пейзаж">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101c2c"/>
+      <stop offset=".42" stop-color="#2b4b63"/>
+      <stop offset=".68" stop-color="#c97a58"/>
+      <stop offset=".84" stop-color="#ffb36b"/>
+      <stop offset="1" stop-color="#ffd39a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d6"/>
+      <stop offset=".25" stop-color="#ffd28a"/>
+      <stop offset=".6" stop-color="#ff9a5a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#415b6e"/>
+      <stop offset="1" stop-color="#223646"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4254"/>
+      <stop offset="1" stop-color="#14232f"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172734"/>
+      <stop offset="1" stop-color="#0a131b"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d58a63"/>
+      <stop offset=".25" stop-color="#7a5a5a"/>
+      <stop offset=".55" stop-color="#283e4c"/>
+      <stop offset="1" stop-color="#0c161e"/>
+    </linearGradient>
+    <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd39a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffd39a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="820" cy="330" r="250" fill="url(#sun)" opacity=".85"/>
+  <circle cx="820" cy="330" r="58" fill="#fff1cf" opacity=".95" filter="url(#soft)"/>
+  <circle cx="820" cy="330" r="38" fill="#fff8e6"/>
+
+  <g opacity=".35" filter="url(#soft)">
+    <ellipse cx="420" cy="250" rx="220" ry="22" fill="#b9d4e0"/>
+    <ellipse cx="700" cy="196" rx="180" ry="16" fill="#a9c6d6"/>
+    <ellipse cx="960" cy="270" rx="160" ry="18" fill="#ffd0a0"/>
+  </g>
+
+  <path d="M0 500 140 402 250 456 360 372 470 462 580 402 700 478 830 388 950 462 1060 414 1200 492V620H0Z" fill="url(#m1)" opacity=".85"/>
+  <path d="M0 548 120 486 240 530 380 448 510 540 640 486 760 548 900 470 1020 540 1140 496 1200 528V640H0Z" fill="url(#m2)"/>
+  <path d="M0 602 160 548 300 592 450 520 590 600 740 552 880 606 1020 548 1200 596V660H0Z" fill="url(#m3)"/>
+
+  <rect y="646" width="1200" height="154" fill="url(#water)"/>
+  <path d="M760 650h120l60 150H700Z" fill="url(#refl)" opacity=".55"/>
+  <g stroke="#ffd39a" stroke-linecap="round" opacity=".35">
+    <path d="M600 672h120" stroke-width="2"/>
+    <path d="M660 700h150" stroke-width="2"/>
+    <path d="M720 728h180" stroke-width="2"/>
+    <path d="M680 758h120" stroke-width="2"/>
+    <path d="M520 742h90" stroke-width="2"/>
+    <path d="M560 780h150" stroke-width="2"/>
+  </g>
+  <g stroke="#9fc6d6" stroke-linecap="round" opacity=".18">
+    <path d="M120 676h220" stroke-width="2"/>
+    <path d="M260 706h180" stroke-width="2"/>
+    <path d="M80 738h140" stroke-width="2"/>
+    <path d="M330 762h210" stroke-width="2"/>
+  </g>
+
+  <!-- передний план -->
+  <path d="M0 800V726l58-28 44 18 62-40 54 24 46-10 40 30 66-20 40 34v66Z" fill="#071017"/>
+  <path d="M1200 800V710l-72-24-48 20-58-34-50 26-44-8-36 28-54-14-34 30v66Z" fill="#060d13"/>
+  <path d="M870 800c14-54 8-92-18-114 26 8 42 24 50 48 12-40 8-70-12-94 34 18 48 46 44 86 18-26 42-38 72-36-30 14-48 38-52 72Z" fill="#050b10"/>
+
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".06"/>
+</svg>

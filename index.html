@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PhotoQualy — обработка фото без ИИ, прямо в Telegram</title>
+  <meta name="description" content="Telegram-бот для обработки изображений: клиенты, заказы и файлы в одном чате. Без ИИ — только алгоритмы и контроль качества по PSNR и SSIM. API для собственных цепочек обработки.">
+  <meta name="theme-color" content="#06080b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://photoqualybot.ru/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="PhotoQualy — обработка фото без ИИ, прямо в Telegram">
+  <meta property="og:description" content="Фото на вход — готовые изображения и метрики PSNR/SSIM на выход. Всё в одном Telegram-чате. API для собственных цепочек.">
+  <meta property="og:url" content="https://photoqualybot.ru/">
+  <meta property="og:image" content="https://photoqualybot.ru/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PhotoQualy — обработка фото без ИИ в Telegram">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://photoqualybot.ru/assets/img/og-cover.jpg">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/metrika.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Иконки -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-tg" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M21.94 4.3 19.1 19.1c-.2 1-.82 1.24-1.66.77l-4.58-3.38-2.21 2.13c-.25.25-.45.45-.92.45l.33-4.66 8.48-7.66c.37-.33-.08-.51-.57-.18L7.48 12.8l-4.5-1.41c-.98-.3-1-.98.2-1.45L20.7 3.06c.82-.3 1.53.18 1.24 1.24Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="7" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" d="M4.5 7v5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V7M4.5 12v5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-5"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m4.5 12 7.5 4 7.5-4M4.5 16.5l7.5 4 7.5-4"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.5V6l-7-3Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8.8 11.8 2.2 2.2 4.4-4.4"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9 12 3.5Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M19 16.5v3M17.5 18h3M5 4.5v3M3.5 6h3"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.5 10.5h7M8.5 13.5h4.5"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.5h6A2.5 2.5 0 0 1 20.5 10v6A2.5 2.5 0 0 1 18 18.5H6A2.5 2.5 0 0 1 3.5 16V7.5Z"/>
+    </symbol>
+    <symbol id="i-api" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4M13.5 5l-3 14"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m4.5 17 5-5 3.5 3.5 2.5-2.5 4 4"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">PQ</span>
+        <span class="brand__name">Photo<span>Qualy</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#workspace">В Telegram</a>
+        <a href="#algorithms">Без ИИ</a>
+        <a href="#result">До / после</a>
+        <a href="#api">API</a>
+      </nav>
+
+      <a class="btn btn--sm btn--ghost header-cta" href="https://t.me/photoqualy_bot" target="_blank" rel="noopener noreferrer" aria-label="Открыть бота в Telegram" data-bot-link data-goal="bot_click" data-placement="header">
+        <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+        <span>Открыть бота</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Telegram-бот · обработка изображений
+          </p>
+
+          <h1 id="hero-title">
+            Обработка фото
+            <span class="hl">без ИИ</span>.
+            Прямо в Telegram.
+          </h1>
+
+          <p class="hero__lead">
+            Загрузите снимок в бота — получите готовые изображения с проверкой
+            по <strong>PSNR</strong> и <strong>SSIM</strong>. Клиенты, заказы и файлы
+            в одном чате. API — для ваших собственных цепочек.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://t.me/photoqualy_bot" target="_blank" rel="noopener noreferrer" data-bot-link data-goal="bot_click" data-placement="hero">
+              <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+              <span>Открыть бота в Telegram</span>
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero__notes" aria-label="Ключевые преимущества">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Старт без установки</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Работает на телефоне</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Метрики на каждый файл</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__orbit" aria-hidden="true"></div>
+
+          <div class="phone">
+            <div class="phone__frame">
+              <div class="phone__notch" aria-hidden="true"></div>
+              <div class="tg">
+                <div class="tg__top">
+                  <span class="tg__avatar">PQ</span>
+                  <span class="tg__who">
+                    <strong>PhotoQualy Bot</strong>
+                    <small>bot · онлайн</small>
+                  </span>
+                  <span class="tg__menu" aria-hidden="true">•••</span>
+                </div>
+
+                <div class="tg__chat">
+                  <div class="tg__date">Сегодня</div>
+
+                  <div class="bubble bubble--in">
+                    Привет! Пришли фото — верну обработанные и покажу метрики.
+                  </div>
+
+                <div class="bubble bubble--out bubble--wide">
+                  <div class="file-stack">
+                    <div class="file">
+                      <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_3530.CR3</strong>
+                        <small>28.4 МБ · 6000×4000</small>
+                      </span>
+                    </div>
+                    <div class="file">
+                      <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_4822.ARW</strong>
+                        <small>26.1 МБ · 6000×4000</small>
+                      </span>
+                    </div>
+                    <div class="file">
+                      <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>IMG_4823.ARW</strong>
+                        <small>18.7 МБ · 5000×3333</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bubble bubble--in bubble--wide">
+                  <div class="file-stack">
+                    <div class="file">
+                      <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>CLIENT_023_retouched.jpg</strong>
+                        <small>14.8 МБ · 6000×4000</small>
+                      </span>
+                    </div>
+                    <div class="file">
+                      <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>CLIENT_023_retouched.jpg</strong>
+                        <small>13.6 МБ · 6000×4000</small>
+                      </span>
+                    </div>
+                    <div class="file">
+                      <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                      <span class="file__meta">
+                        <strong>CLIENT_023_retouched.jpg</strong>
+                        <small>12.8 МБ · 5000×3333</small>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                  <div class="bubble bubble--in bubble--wide">
+                    Готово: 3 из 3 прошли quality gate. Среднее по файлам: 4.2 с, PSNR 34.8 dB, SSIM 0.987.
+                  </div>
+                </div>
+
+                <div class="tg__input" aria-hidden="true">
+                  <span>Сообщение</span>
+                  <span class="tg__send">
+                    <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--psnr">
+            <span class="float-card__label">PSNR</span>
+            <strong>34.8 <small>dB</small></strong>
+            <span class="float-card__bar"><i style="--w: 88%"></i></span>
+            <span class="float-card__note">выше порога 30 dB</span>
+          </div>
+
+          <div class="float-card float-card--time">
+            <span class="float-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <span>
+              <strong>1.4 с</strong>
+              <small>на изображение</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="shell">
+        <dl class="hero-stats">
+          <div>
+            <dt>Среднее время</dt>
+            <dd>1.4 <span>с</span></dd>
+          </div>
+          <div>
+            <dt>PSNR</dt>
+            <dd>34.8 <span>dB</span></dd>
+          </div>
+          <div>
+            <dt>SSIM</dt>
+            <dd>0.987</dd>
+          </div>
+          <div>
+            <dt>Повторяемость</dt>
+            <dd>100 <span>%</span></dd>
+          </div>
+        </dl>
+      </div> -->
+    </section>
+
+    <!-- 01. WORKSPACE -->
+    <section class="section" id="workspace" aria-labelledby="workspace-title">
+      <div class="shell">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Всё в одном месте</p>
+          <h2 id="workspace-title">Заказчики уже в Telegram. Пусть работа тоже будет там.</h2>
+          <p class="section__lead">
+            Не нужно пересылать фото между дисками, почтой и мессенджерами.
+            Бот принимает исходники, складывает их по клиентам и возвращает готовые
+            файлы в тот же чат.
+          </p>
+        </div>
+
+        <div class="split split--solo">
+          <div class="split__copy">
+            <ul class="feature-list">
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div>
+                  <h3>Хэштеги вместо папок</h3>
+                  <p>Клиенты, заказы и статусы помечаются #хэштегами — нужный диалог и файлы находятся поиском по чату. Отдельных папок нет.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <div>
+                  <h3>Обработка в один шаг</h3>
+                  <p>Фото уходит в цепочку и возвращается готовым. Без ручного скачивания и повторной загрузки.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div>
+                  <h3>Результат рядом с исходником</h3>
+                  <p>Исходник и готовые файлы остаются в одном чате — вместе с метриками, без отдельных отчётов.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="quote">
+              <p>«Один чат вместо пяти вкладок. Клиент просто получает готовые фото».</p>
+              <span>— сценарий работы в боте</span>
+            </div>
+          </div>
+
+          <!-- Скрыто: пример Mini App
+          <div class="split__visual">
+            <div class="workspace" aria-hidden="true">
+              <div class="workspace__top">
+                <span class="workspace__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="workspace__title">PhotoQualy</span>
+                <span class="chip chip--lime">Mini App</span>
+              </div>
+
+              <div class="workspace__tabs" role="presentation">
+                <span class="is-active">Клиенты</span>
+                <span>Заказы</span>
+                <span>Файлы</span>
+              </div>
+
+              <div class="clients">
+                <div class="client">
+                  <span class="client__avatar client__avatar--a">АК</span>
+                  <span class="client__meta">
+                    <strong>Анна К.</strong>
+                    <small>12 фото · свадебная серия</small>
+                  </span>
+                  <span class="chip chip--lime">готово</span>
+                </div>
+                <div class="client">
+                  <span class="client__avatar client__avatar--b">МС</span>
+                  <span class="client__meta">
+                    <strong>Маркет Студио</strong>
+                    <small>48 фото · каталог</small>
+                  </span>
+                  <span class="chip chip--cyan">в работе</span>
+                </div>
+                <div class="client">
+                  <span class="client__avatar client__avatar--c">ИП</span>
+                  <span class="client__meta">
+                    <strong>Илья П.</strong>
+                    <small>6 фото · портреты</small>
+                  </span>
+                  <span class="chip">черновик</span>
+                </div>
+              </div>
+
+              <div class="workspace__order">
+                <div class="workspace__order-head">
+                  <span>
+                    <small>Открытый заказ</small>
+                    <strong>Анна · свадебная серия</strong>
+                  </span>
+                  <span class="chip chip--lime">12/12</span>
+                </div>
+                <div class="workspace__thumbs">
+                  <img src="assets/img/scene-portrait.svg" alt="" width="96" height="72" loading="lazy">
+                  <img src="assets/img/scene-landscape.svg" alt="" width="96" height="72" loading="lazy">
+                  <img src="assets/img/scene-product.svg" alt="" width="96" height="72" loading="lazy">
+                  <span class="workspace__thumbs-more">+9</span>
+                </div>
+                <div class="workspace__metrics">
+                  <span><b>PSNR</b> 34.8</span>
+                  <span><b>SSIM</b> 0.987</span>
+                  <span><b>Время</b> 1.4 с</span>
+                </div>
+              </div>
+
+              <div class="workspace__foot">
+                <span class="workspace__new">+ Новый заказ</span>
+                <span class="workspace__send">
+                  Отправить в чат
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="visual-tag visual-tag--left">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+              Один диалог — весь заказ
+            </div>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. ALGORITHMS -->
+    <section class="section section--algo" id="algorithms" aria-labelledby="algorithms-title">
+      <div class="shell">
+        <div class="section__head section__head--wide">
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Алгоритмы, а не генерация</p>
+          <h2 id="algorithms-title">Никакого ИИ. Только предсказуемая обработка.</h2>
+          <p class="section__lead">
+            Мы не «дорисовываем» изображение. Пайплайн работает с пикселями:
+            цвет, свет, шум, резкость. Каждый результат проверяется по PSNR и SSIM
+            до отправки — поэтому вы получаете стабильный файл, а не лотерею.
+          </p>
+        </div>
+
+        <div class="algo-grid">
+          <div class="algo-cards">
+            <article class="algo-card">
+              <span class="algo-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <h3>Скорость</h3>
+              <p>Секунды вместо очередей на GPU. Обработка запускается сразу после загрузки.</p>
+              <span class="algo-card__metric">1.4 с <small>среднее</small></span>
+            </article>
+            <article class="algo-card">
+              <span class="algo-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg></span>
+              <h3>Цена</h3>
+              <p>Нет оплаты за токены и генерацию. Стоимость предсказуема даже на больших сериях.</p>
+              <span class="algo-card__metric">без GPU <small>в основе</small></span>
+            </article>
+            <article class="algo-card">
+              <span class="algo-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+              <h3>Стабильность</h3>
+              <p>Один и тот же вход даёт один и тот же выход. Результат можно воспроизвести и проверить.</p>
+              <span class="algo-card__metric">100% <small>повторяемость</small></span>
+            </article>
+            <article class="algo-card">
+              <span class="algo-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <h3>Без следов ИИ</h3>
+              <p>Никаких лишних пальцев, артефактов и «перерисованных» деталей. Только обработка.</p>
+              <span class="algo-card__metric">0 <small>артефактов генерации</small></span>
+            </article>
+          </div>
+
+          <aside class="quality-card" aria-label="Пример проверки качества">
+            <div class="quality-card__head">
+              <span class="mono">QUALITY_GATE</span>
+              <span class="chip chip--lime"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> PASSED</span>
+            </div>
+
+            <div class="quality-card__big">
+              <span class="quality-card__value">34.8</span>
+              <span class="quality-card__unit">dB<br><small>PSNR</small></span>
+            </div>
+            <div class="meter meter--lime"><i style="--w: 88%"></i></div>
+
+            <div class="quality-rows">
+              <div class="quality-row">
+                <span>SSIM</span>
+                <strong>0.987</strong>
+                <span class="meter meter--cyan"><i style="--w: 96%"></i></span>
+              </div>
+              <div class="quality-row">
+                <span>ΔE (цвет)</span>
+                <strong>1.2</strong>
+                <span class="meter"><i style="--w: 82%"></i></span>
+              </div>
+              <div class="quality-row">
+                <span>Время</span>
+                <strong>1.4 с</strong>
+                <span class="meter"><i style="--w: 74%"></i></span>
+              </div>
+            </div>
+
+            <div class="quality-card__spark" aria-hidden="true">
+              <svg viewBox="0 0 320 64" preserveAspectRatio="none">
+                <path d="M0 52 28 47 56 50 84 38 112 42 140 30 168 34 196 22 224 27 252 16 280 20 308 10 320 12" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M0 52 28 47 56 50 84 38 112 42 140 30 168 34 196 22 224 27 252 16 280 20 308 10 320 12V64H0Z" fill="currentColor" opacity=".08"/>
+              </svg>
+            </div>
+
+            <div class="quality-card__foot">
+              <span><i class="status-dot"></i> 12/12 изображений прошли порог</span>
+              <span class="mono">batch_0482</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="metrics-explain">
+          <article>
+            <span class="mono">PSNR</span>
+            <h3>Пиковое отношение сигнал/шум</h3>
+            <p>Показывает, насколько результат отличается от референса. Чем выше — тем меньше потерь. Порог отдачи — от 30 dB.</p>
+          </article>
+          <article>
+            <span class="mono">SSIM</span>
+            <h3>Индекс структурного сходства</h3>
+            <p>Оценивает структуру, контраст и яркость. 1.0 — идентично. Порог отдачи — от 0.95.</p>
+          </article>
+          <article>
+            <span class="mono">ΔE</span>
+            <h3>Отклонение цвета</h3>
+            <p>Показывает, насколько цвет ушёл от исходного. Чем ниже — тем аккуратнее цветокоррекция.</p>
+          </article>
+        </div>
+
+        <div class="versus">
+          <article class="versus__card versus__card--ai">
+            <header>
+              <span class="versus__badge">Генеративный ИИ</span>
+              <h3>Каждый раз новый результат</h3>
+            </header>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Может дорисовать лишние детали</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Результат сложно воспроизвести</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Дорого на больших сериях</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg> Качество оценивается «на глаз»</li>
+            </ul>
+          </article>
+
+          <article class="versus__card versus__card--pq">
+            <header>
+              <span class="versus__badge">PhotoQualy</span>
+              <h3>Проверяемая обработка</h3>
+            </header>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Работает только с пикселями</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Один вход — один и тот же выход</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Предсказуемая стоимость</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> PSNR и SSIM на каждом шаге</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. BEFORE / AFTER -->
+    <section class="section section--result" id="result" aria-labelledby="result-title">
+      <div class="shell">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Результат</p>
+          <h2 id="result-title">До и после. Без магии — с метриками.</h2>
+          <p class="section__lead">
+            Потяните ползунок: слева — исходник, справа — результат после цепочки.
+            Это демонстрационный блок лендинга, а не функция бота: в чате вы получаете
+            готовые файлы и метрики.
+          </p>
+        </div>
+
+        <div class="ba-card" data-ba-card>
+          <div class="ba-card__top">
+            <div class="ba-tabs" role="tablist" aria-label="Выбор демонстрационного изображения">
+              <button type="button" role="tab" aria-selected="true" class="ba-tab is-active" data-scene="portrait">Портрет</button>
+              <button type="button" role="tab" aria-selected="false" class="ba-tab" data-scene="landscape">Пейзаж</button>
+              <button type="button" role="tab" aria-selected="false" class="ba-tab" data-scene="product">Продукт</button>
+            </div>
+            <span class="ba-card__demo">DEMO PAIR</span>
+          </div>
+
+          <div class="ba" data-ba>
+            <div class="ba__frame" data-ba-frame style="--pos: 52%">
+              <img class="ba__img ba__img--before" data-ba-before src="assets/img/scene-portrait.svg" alt="Исходное изображение до обработки" width="1200" height="800" loading="lazy">
+              <div class="ba__after" data-ba-after>
+                <img class="ba__img" data-ba-after-img src="assets/img/scene-portrait.svg" alt="Результат обработки после" width="1200" height="800" loading="lazy">
+              </div>
+              <span class="ba__label ba__label--before">ДО</span>
+              <span class="ba__label ba__label--after">ПОСЛЕ</span>
+              <span class="ba__divider" aria-hidden="true">
+                <span class="ba__handle">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+                </span>
+              </span>
+              <input class="ba__range" data-ba-range type="range" min="0" max="100" value="52" step="1" aria-label="Позиция сравнения до и после" aria-valuetext="52 процента результата">
+            </div>
+          </div>
+
+          <div class="ba-card__bottom">
+            <div class="ba-metrics" aria-live="polite">
+              <div><span>PSNR</span><strong data-metric-psnr>34.8 <small>dB</small></strong></div>
+              <div><span>SSIM</span><strong data-metric-ssim>0.987</strong></div>
+              <div><span>ΔE</span><strong data-metric-de>1.2</strong></div>
+              <div><span>Время</span><strong data-metric-time>1.4 <small>с</small></strong></div>
+            </div>
+            <p class="ba-card__hint">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              Перетащите ползунок
+            </p>
+          </div>
+        </div>
+
+        <!-- <p class="demo-note">Демонстрационные изображения-заглушки. Замените их на реальные пары «до / после» перед публикацией.</p> -->
+      </div>
+    </section>
+
+    <!-- 04. API -->
+    <section class="section section--api" id="api" aria-labelledby="api-title">
+      <div class="shell">
+        <div class="section__head section__head--wide">
+          <p class="eyebrow"><span class="eyebrow__num">04</span> API</p>
+          <h2 id="api-title">Ваша цепочка. Наш движок. Результат — в Telegram.</h2>
+          <p class="section__lead">
+            Соберите собственный пайплайн из шагов и вызывайте его по API.
+            Отправляйте изображения, получайте результаты в боте или забирайте
+            по webhook — как удобнее вашему продукту.
+          </p>
+        </div>
+
+        <div class="pipeline" aria-label="Пример цепочки обработки">
+          <span class="pipeline__step pipeline__step--s1"><b>01</b> UPLOAD</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--s2"><b>02</b> NORMALIZE</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--s3"><b>03</b> DENOISE</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--s4"><b>04</b> COLOR</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--s5"><b>05</b> SHARPEN</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--s6"><b>06</b> METRICS GATE</span>
+          <span class="pipeline__arrow" aria-hidden="true">→</span>
+          <span class="pipeline__step pipeline__step--tg"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> TELEGRAM</span>
+        </div>
+
+        <div class="api-grid api-grid--solo">
+          <div class="api-copy">
+            <ul class="feature-list feature-list--compact">
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg></span>
+                <div>
+                  <h3>REST + webhook</h3>
+                  <p>Асинхронные задания, статусы и повторные попытки. Ничего не нужно держать в памяти.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <div>
+                  <h3>Конструктор цепочек</h3>
+                  <p>Нормализация, цвет, шум, резкость, кроп — в нужном порядке и с нужными параметрами.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg></span>
+                <div>
+                  <h3>Доставка в Telegram</h3>
+                  <p>Результат приходит клиенту в чат или на ваш сервер — без отдельного интерфейса.</p>
+                </div>
+              </li>
+            </ul>
+
+            <p class="api-note">
+              <span class="status-dot" aria-hidden="true"></span>
+              Есть API-ручка для запуска цепочек обработки.
+            </p>
+
+            <!-- Скрыто до публикации документации:
+            <div class="endpoints" aria-label="Основные эндпоинты API">
+              <div class="endpoint"><span class="method method--post">POST</span><code>/v1/chains/{chain}/run</code><span>запуск цепочки</span></div>
+              <div class="endpoint"><span class="method method--get">GET</span><code>/v1/jobs/{job_id}</code><span>статус и метрики</span></div>
+              <div class="endpoint"><span class="method method--post">POST</span><code>/v1/webhooks</code><span>доставка результата</span></div>
+              <div class="endpoint"><span class="method method--get">GET</span><code>/v1/chains</code><span>список цепочек</span></div>
+            </div>
+            -->
+          </div>
+
+          <!-- Скрыто до публикации документации:
+          <div class="code-card">
+            <div class="code-card__bar">
+              <div class="code-tabs" role="tablist" aria-label="Примеры кода">
+                <button type="button" role="tab" aria-selected="true" class="code-tab is-active" data-code-tab="curl">cURL</button>
+                <button type="button" role="tab" aria-selected="false" class="code-tab" data-code-tab="js">JavaScript</button>
+                <button type="button" role="tab" aria-selected="false" class="code-tab" data-code-tab="py">Python</button>
+              </div>
+              <button type="button" class="copy-btn" data-copy-code>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+
+            <div class="code-card__body">
+              <pre class="code-panel is-active" data-code-panel="curl"><code><span class="c-cmd">PQ_API</span>=<span class="c-str">"https://api.photoqualy.example"</span>
+
+<span class="c-cmd">curl</span> -X POST <span class="c-str">"$PQ_API/v1/chains/portrait/run"</span> \
+  -H <span class="c-str">"Authorization: Bearer $PQ_API_KEY"</span> \
+  -F <span class="c-str">"image=@input.jpg"</span> \
+  -F <span class="c-str">"deliver_to=telegram"</span> \
+  -F <span class="c-str">"chat_id=123456789"</span></code></pre>
+
+              <pre class="code-panel" data-code-panel="js"><code><span class="c-key">const</span> API = <span class="c-str">"https://api.photoqualy.example"</span>;
+<span class="c-key">const</span> form = <span class="c-key">new</span> FormData();
+form.append(<span class="c-str">"image"</span>, file);
+form.append(<span class="c-str">"deliver_to"</span>, <span class="c-str">"telegram"</span>);
+form.append(<span class="c-str">"chat_id"</span>, chatId);
+
+<span class="c-key">const</span> res = <span class="c-key">await</span> fetch(
+  <span class="c-str">`${API}/v1/chains/portrait/run`</span>,
+  {
+    method: <span class="c-str">"POST"</span>,
+    headers: { Authorization: <span class="c-str">`Bearer ${process.env.PQ_API_KEY}`</span> },
+    body: form,
+  }
+);
+
+<span class="c-key">const</span> job = <span class="c-key">await</span> res.json();
+<span class="c-comment">// { job_id, status, chain, metrics }</span></code></pre>
+
+              <pre class="code-panel" data-code-panel="py"><code><span class="c-key">import</span> os, requests
+
+API = <span class="c-str">"https://api.photoqualy.example"</span>
+files = {<span class="c-str">"image"</span>: open(<span class="c-str">"input.jpg"</span>, <span class="c-str">"rb"</span>)}
+data = {<span class="c-str">"deliver_to"</span>: <span class="c-str">"telegram"</span>, <span class="c-str">"chat_id"</span>: <span class="c-str">"123456789"</span>}
+headers = {<span class="c-str">"Authorization"</span>: <span class="c-str">f"Bearer {os.environ['PQ_API_KEY']}"</span>}
+
+res = requests.post(
+    <span class="c-str">f"{API}/v1/chains/portrait/run"</span>,
+    headers=headers, files=files, data=data, timeout=<span class="c-num">60</span>
+)
+job = res.json()
+<span class="c-key">print</span>(job[<span class="c-str">"job_id"</span>], job[<span class="c-str">"metrics"</span>])</code></pre>
+            </div>
+
+            <div class="code-card__foot">
+              <span class="status-dot"></span>
+              <span>Пример запроса. Замените домен на свой API-шлюз.</span>
+            </div>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. AUDIENCE -->
+    <section class="section section--audience" aria-labelledby="audience-title">
+      <div class="shell">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__num">05</span> Кому подходит</p>
+          <h2 id="audience-title">Тем, кто работает с фото каждый день.</h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <span class="audience-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span>
+            <h3>Фотографам</h3>
+            <p>Быстрая базовая обработка серий и выдача клиенту прямо в чат.</p>
+          </article>
+          <article class="audience-card">
+            <span class="audience-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>Маркетплейсам</h3>
+            <p>Единый стиль карточек и предсказуемая обработка больших каталогов.</p>
+          </article>
+          <article class="audience-card">
+            <span class="audience-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>Агентствам</h3>
+            <p>Цепочки под разные проекты и контроль качества по объективным метрикам.</p>
+          </article>
+          <article class="audience-card">
+            <span class="audience-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-api"/></svg></span>
+            <h3>E-commerce</h3>
+            <p>Массовая подготовка изображений без GPU-ферм и генеративных моделей.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--faq" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div class="section__head section__head--faq">
+          <p class="eyebrow"><span class="eyebrow__num">06</span> Вопросы</p>
+          <h2 id="faq-title">Коротко о главном.</h2>
+          <p class="section__lead">Если ответа нет — напишите боту, он подскажет.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Это нейросеть или генеративный ИИ?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Нет. Обработка построена на классических алгоритмах работы с изображением. Мы не генерируем новые пиксели и не «дорисовываем» детали — только анализируем и корректируем то, что есть на исходнике.</p>
+          </details>
+          <details>
+            <summary>Как считаются PSNR и SSIM?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Метрики считаются относительно исходного изображения или референса цепочки. PSNR показывает уровень потерь, SSIM — структурное сходство. Результат ниже порога не отправляется клиенту и помечается для проверки.</p>
+          </details>
+          <details>
+            <summary>Какие форматы и размеры поддерживаются?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>JPG, PNG, WebP и TIFF. Ограничения по размеру зависят от тарифа и настраиваются для вашего аккаунта. Для больших серий удобнее API с асинхронными заданиями.</p>
+          </details>
+          <details>
+            <summary>Можно встроить обработку в свою цепочку?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Да. API позволяет запускать цепочки, получать статусы и метрики, а также доставлять результат в Telegram или забирать его по webhook. Шаги и параметры настраиваются под задачу.</p>
+          </details>
+          <details>
+            <summary>Где хранятся фотографии?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Файлы доступны только в рамках вашего аккаунта и выбранного чата. Срок хранения настраивается; исходники и результаты можно удалить в любой момент.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="shell">
+        <div class="final-cta__panel">
+          <div class="final-cta__grid" aria-hidden="true"></div>
+          <div class="final-cta__glow" aria-hidden="true"></div>
+
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Начните с одного фото</p>
+          <h2 id="final-title">Фото на вход.<br>Готовый результат — в Telegram.</h2>
+          <p class="final-cta__lead">
+            Откройте бота, отправьте снимок и получите обработанное изображение
+            с метриками. Без установки, без GPU и без следов ИИ.
+          </p>
+
+          <div class="final-cta__actions">
+            <a class="btn btn--primary btn--lg" href="https://t.me/photoqualy_bot" target="_blank" rel="noopener noreferrer" data-bot-link data-goal="bot_click" data-placement="final">
+              <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+              <span>Открыть бота</span>
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--quiet" href="#api" data-goal="anchor_click" data-placement="final_api">
+              Документация API
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+          </div>
+
+          <div class="final-cta__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Бесплатный старт</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Без установки</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Работает на телефоне</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer__top">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true">PQ</span>
+          <span class="brand__name">Photo<span>Qualy</span></span>
+        </a>
+
+        <nav class="site-footer__nav" aria-label="Навигация в подвале">
+          <a href="#workspace">В Telegram</a>
+          <a href="#algorithms">Без ИИ</a>
+          <a href="#result">До / после</a>
+          <a href="#api">API</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+
+        <a class="btn btn--sm btn--ghost" href="https://t.me/photoqualy_bot" target="_blank" rel="noopener noreferrer" data-bot-link data-goal="bot_click" data-placement="footer">
+          <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+          <span>@photoqualy_bot</span>
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> PhotoQualy. Обработка изображений без ИИ.</span>
+        <span class="mono">PSNR · SSIM · API</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Мобильная закреплённая кнопка -->
+  <div class="mobile-cta" data-mobile-cta>
+    <a class="btn btn--primary btn--block" href="https://t.me/photoqualy_bot" target="_blank" rel="noopener noreferrer" data-bot-link data-goal="bot_click" data-placement="sticky_mobile">
+      <svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg>
+      <span>Открыть бота</span>
+      <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+
+  <!--
+    Яндекс.Метрика: счётчик подключается из assets/js/config.js.
+    Если metrikaId пустой или равен заглушке, скрипт не загружается.
+    Инструкция: METRIKA.md
+
+    <noscript>
+      <div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt=""></div>
+    </noscript>
+  -->
+</body>
+</html>
