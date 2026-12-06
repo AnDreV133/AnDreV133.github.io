@@ -94,7 +94,9 @@ https://t.me/your_bot?start=landing_final
 
 ### Название и домен
 
-Домен лендинга — **photoqualybot.ru**. Он прописан в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (`index.html`), `robots.txt` и `sitemap.xml`. Файл `CNAME` пока хранится как **`CNAME.pending`**: пока DNS не настроен, он не попадает в сборку, чтобы GitHub Pages не перенаправлял сайт на неработающий домен.
+Основной домен лендинга — **https://andrev133.github.io/**. Он прописан в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD (`index.html`), `robots.txt` и `sitemap.xml`.
+
+Домен `photoqualybot.ru` пока не подключён: файл `CNAME` хранится как **`CNAME.pending`** и в сборку не попадает, чтобы GitHub Pages не перенаправлял сайт на неработающий адрес. Когда DNS будет настроен, домен нужно будет заменить во всех перечисленных местах и переименовать `CNAME.pending` → `CNAME`.
 
 Перед публикацией замените:
 
@@ -143,7 +145,7 @@ npm run deploy
 3. Укажите ветку `gh-pages` и папку `/ (root)`.
 4. Сохраните. Сайт появится по адресу `https://USER.github.io/`.
 
-Пока домен не настроен, сайт работает по адресу `https://andrev133.github.io/`. Когда DNS будет готов: переименуйте `CNAME.pending` → `CNAME`, выполните `npm run deploy`, затем в GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и включите HTTPS. `build.mjs` скопирует `CNAME` в `dist/`, а `deploy.mjs` отправит его в `gh-pages`.
+Пока домен не настроен, сайт работает по адресу `https://andrev133.github.io/`. Когда DNS будет готов: переименуйте `CNAME.pending` → `CNAME`, выполните `npm run deploy`, затем в GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и включите HTTPS. `build.mjs` скопирует `CNAME` в `dist/`, а `deploy.mjs` отправит его в `gh-pages`. Не забудьте вернуть домен в canonical, OG, JSON-LD, `robots.txt` и `sitemap.xml`.
 
 ### Пуш в GitHub
 
@@ -168,7 +170,7 @@ git push -u origin dev
 - [ ] Вставить ID Яндекс.Метрики и создать цели.
 - [ ] Заменить демо-фото на реальные пары «до / после».
 - [ ] Обновить метрики в `scenes` и в блоках страницы на реальные.
-- [ ] Подключить домен: настроить DNS, переименовать `CNAME.pending` → `CNAME`, задеплоить и включить HTTPS.
+- [ ] Подключить домен `photoqualybot.ru`: настроить DNS, вернуть домен в canonical/OG/JSON-LD/robots/sitemap, переименовать `CNAME.pending` → `CNAME`, задеплоить и включить HTTPS.
 - [ ] Проверить, что API-домен в примерах кода существует (или убрать примеры до запуска).
 - [ ] Добавить политику конфиденциальности / согласие на обработку данных, если требуется.
 - [ ] Проверить страницу на телефоне: шапка, sticky CTA, слайдер, горизонтальный скролл цепочки API.

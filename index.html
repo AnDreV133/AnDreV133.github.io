@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PhotoQualy — обработка фото без ИИ, прямо в Telegram</title>
-  <meta name="description" content="Telegram-бот для обработки изображений: клиенты, заказы и файлы в одном чате. Без ИИ — только алгоритмы и контроль качества по PSNR и SSIM. API для собственных цепочек обработки.">
+  <title>PhotoQualy — бот для обработки фото в Telegram</title>
+  <meta name="description" content="Бот для обработки фото в Telegram: пакетная обработка изображений без ИИ, контроль по PSNR и SSIM, готовые файлы и метрики в чате. API для своих цепочек.">
+  <meta name="keywords" content="бот для обработки фото, обработка фото в Telegram, Telegram-бот для фотографов, пакетная обработка изображений, ретушь фото, PSNR, SSIM, PhotoQualy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#06080b">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://photoqualybot.ru/">
+  <link rel="canonical" href="https://andrev133.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="PhotoQualy — обработка фото без ИИ, прямо в Telegram">
-  <meta property="og:description" content="Фото на вход — готовые изображения и метрики PSNR/SSIM на выход. Всё в одном Telegram-чате. API для собственных цепочек.">
-  <meta property="og:url" content="https://photoqualybot.ru/">
-  <meta property="og:image" content="https://photoqualybot.ru/assets/img/og-cover.jpg">
+  <meta property="og:site_name" content="PhotoQualy">
+  <meta property="og:title" content="PhotoQualy — бот для обработки фото в Telegram">
+  <meta property="og:description" content="Пакетная обработка фото без ИИ: готовые файлы и метрики PSNR/SSIM прямо в Telegram-чате. API для собственных цепочек.">
+  <meta property="og:url" content="https://andrev133.github.io/">
+  <meta property="og:image" content="https://andrev133.github.io/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PhotoQualy — обработка фото без ИИ в Telegram">
+  <meta property="og:image:alt" content="PhotoQualy — бот для обработки фото в Telegram">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://photoqualybot.ru/assets/img/og-cover.jpg">
+  <meta name="twitter:title" content="PhotoQualy — бот для обработки фото в Telegram">
+  <meta name="twitter:description" content="Пакетная обработка фото без ИИ: готовые файлы и метрики PSNR/SSIM прямо в Telegram-чате.">
+  <meta name="twitter:image" content="https://andrev133.github.io/assets/img/og-cover.jpg">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +35,39 @@
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/metrika.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://andrev133.github.io/#website",
+        "url": "https://andrev133.github.io/",
+        "name": "PhotoQualy",
+        "description": "Бот для обработки фото в Telegram: пакетная обработка изображений без ИИ, контроль качества по PSNR и SSIM.",
+        "inLanguage": "ru-RU"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://andrev133.github.io/#app",
+        "name": "PhotoQualy — бот для обработки фото",
+        "url": "https://andrev133.github.io/",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Обработка фотографий",
+        "operatingSystem": "Telegram",
+        "description": "Telegram-бот для пакетной обработки фото без ИИ: нормализация, шумоподавление, цветокоррекция, резкость и контроль качества по PSNR и SSIM.",
+        "inLanguage": "ru-RU",
+        "featureList": [
+          "Пакетная обработка фотографий в Telegram",
+          "Обработка без генеративного ИИ",
+          "Контроль качества по PSNR и SSIM",
+          "API для собственных цепочек обработки"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -124,7 +162,7 @@
         <div class="hero__copy">
           <p class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            Telegram-бот · обработка изображений
+            Telegram-бот · обработка фото
           </p>
 
           <h1 id="hero-title">
@@ -134,9 +172,9 @@
           </h1>
 
           <p class="hero__lead">
-            Загрузите снимок в бота — получите готовые изображения с проверкой
-            по <strong>PSNR</strong> и <strong>SSIM</strong>. Клиенты, заказы и файлы
-            в одном чате. API — для ваших собственных цепочек.
+            PhotoQualy — Telegram-бот для обработки фото. Загрузите снимки — получите
+            готовые изображения с проверкой по <strong>PSNR</strong> и <strong>SSIM</strong>.
+            Клиенты, заказы и файлы в одном чате. API — для ваших собственных цепочек.
           </p>
 
           <div class="hero__actions">
