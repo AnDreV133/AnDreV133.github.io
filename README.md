@@ -94,7 +94,7 @@ https://t.me/your_bot?start=landing_final
 
 ### Название и домен
 
-Домен лендинга — **photoqualybot.ru**. Он уже прописан в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (`index.html`), `robots.txt`, `sitemap.xml` и в файле `CNAME`.
+Домен лендинга — **photoqualybot.ru**. Он прописан в `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (`index.html`), `robots.txt` и `sitemap.xml`. Файл `CNAME` пока хранится как **`CNAME.pending`**: пока DNS не настроен, он не попадает в сборку, чтобы GitHub Pages не перенаправлял сайт на неработающий домен.
 
 Перед публикацией замените:
 
@@ -141,7 +141,7 @@ npm run deploy
 3. Укажите ветку `gh-pages` и папку `/ (root)`.
 4. Сохраните. Сайт появится по адресу `https://USER.github.io/REPO/`.
 
-Домен `photoqualybot.ru` закреплён файлом `CNAME` в корне проекта — `build.mjs` копирует его в `dist/`, а `deploy.mjs` отправляет в `gh-pages`. В GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и настройте DNS (A-записи на IP GitHub Pages либо CNAME на `USER.github.io`).
+Пока домен не настроен, сайт работает по адресу `https://USER.github.io/REPO/`. Когда DNS будет готов: переименуйте `CNAME.pending` → `CNAME`, выполните `npm run deploy`, затем в GitHub **Settings → Pages → Custom domain** укажите `photoqualybot.ru` и включите HTTPS. `build.mjs` скопирует `CNAME` в `dist/`, а `deploy.mjs` отправит его в `gh-pages`.
 
 ### Пуш в GitHub
 
@@ -166,7 +166,7 @@ git push -u origin dev
 - [ ] Вставить ID Яндекс.Метрики и создать цели.
 - [ ] Заменить демо-фото на реальные пары «до / после».
 - [ ] Обновить метрики в `scenes` и в блоках страницы на реальные.
-- [x] Домен `photoqualybot.ru` прописан в canonical, OG, `robots.txt`, `sitemap.xml` и `CNAME`.
+- [ ] Подключить домен: настроить DNS, переименовать `CNAME.pending` → `CNAME`, задеплоить и включить HTTPS.
 - [ ] Проверить, что API-домен в примерах кода существует (или убрать примеры до запуска).
 - [ ] Добавить политику конфиденциальности / согласие на обработку данных, если требуется.
 - [ ] Проверить страницу на телефоне: шапка, sticky CTA, слайдер, горизонтальный скролл цепочки API.
