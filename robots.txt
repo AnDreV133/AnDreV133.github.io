@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Замените example.com на ваш домен после публикации.
+Sitemap: https://example.com/sitemap.xml
