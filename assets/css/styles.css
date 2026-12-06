@@ -2058,6 +2058,33 @@ section[id] {
   gap: 20px;
 }
 
+.api-grid.api-grid--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.api-grid--solo .api-copy {
+  max-width: 760px;
+}
+
+.api-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(198, 255, 74, 0.25);
+  border-radius: var(--radius-sm);
+  background: var(--lime-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.api-note .status-dot {
+  flex: 0 0 auto;
+  margin-right: 0;
+}
+
 .endpoints {
   overflow: hidden;
   border: 1px solid var(--line);

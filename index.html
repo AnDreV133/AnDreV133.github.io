@@ -601,7 +601,7 @@
           <span class="pipeline__step pipeline__step--tg"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> TELEGRAM</span>
         </div>
 
-        <div class="api-grid">
+        <div class="api-grid api-grid--solo">
           <div class="api-copy">
             <ul class="feature-list feature-list--compact">
               <li>
@@ -627,14 +627,22 @@
               </li>
             </ul>
 
+            <p class="api-note">
+              <span class="status-dot" aria-hidden="true"></span>
+              Есть API-ручка для запуска цепочек обработки.
+            </p>
+
+            <!-- Скрыто до публикации документации:
             <div class="endpoints" aria-label="Основные эндпоинты API">
               <div class="endpoint"><span class="method method--post">POST</span><code>/v1/chains/{chain}/run</code><span>запуск цепочки</span></div>
               <div class="endpoint"><span class="method method--get">GET</span><code>/v1/jobs/{job_id}</code><span>статус и метрики</span></div>
               <div class="endpoint"><span class="method method--post">POST</span><code>/v1/webhooks</code><span>доставка результата</span></div>
               <div class="endpoint"><span class="method method--get">GET</span><code>/v1/chains</code><span>список цепочек</span></div>
             </div>
+            -->
           </div>
 
+          <!-- Скрыто до публикации документации:
           <div class="code-card">
             <div class="code-card__bar">
               <div class="code-tabs" role="tablist" aria-label="Примеры кода">
@@ -695,6 +703,7 @@ job = res.json()
               <span>Пример запроса. Замените домен на свой API-шлюз.</span>
             </div>
           </div>
+          -->
         </div>
       </div>
     </section>
