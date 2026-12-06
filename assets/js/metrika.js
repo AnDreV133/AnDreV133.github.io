@@ -44,11 +44,11 @@
   document.head.appendChild(script);
 
   window.ym(counterId, "init", {
+    webvisor: true,
     clickmap: true,
     trackLinks: true,
     accurateTrackBounce: true,
     trackHash: true,
-    // webvisor: true, // включите, если нужна запись сессий
   });
 
   // ---------- Цели ----------

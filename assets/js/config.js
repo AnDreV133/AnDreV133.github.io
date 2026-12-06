@@ -14,7 +14,7 @@ window.PQ_CONFIG = {
   // 2. Вставьте его номер (только цифры) в metrikaId.
   // 3. Оставьте metrikaEnabled: true.
   // Пока metrikaId пустой или содержит заглушку, счётчик не загружается.
-  metrikaId: "",
+  metrikaId: "114907710",
   metrikaEnabled: true,
 
   // Идентификаторы целей. Создайте их в Метрике с типом «JavaScript-событие»
