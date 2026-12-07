@@ -86,7 +86,7 @@
 
   var scenes = {
     portrait: {
-      src: "assets/img/scene-portrait.svg",
+      src: "assets/img/scene-portrait.jpg",
       beforeAlt: "Портрет до обработки",
       afterAlt: "Портрет после обработки",
       psnr: "34.8",
@@ -95,7 +95,7 @@
       time: "1.4",
     },
     landscape: {
-      src: "assets/img/scene-landscape.svg",
+      src: "assets/img/scene-landscape.jpg",
       beforeAlt: "Пейзаж до обработки",
       afterAlt: "Пейзаж после обработки",
       psnr: "36.2",
@@ -104,7 +104,7 @@
       time: "1.7",
     },
     product: {
-      src: "assets/img/scene-product.svg",
+      src: "assets/img/scene-product.jpg",
       beforeAlt: "Предметная съёмка до обработки",
       afterAlt: "Предметная съёмка после обработки",
       psnr: "33.6",
@@ -117,8 +117,7 @@
   var ba = document.querySelector("[data-ba]");
   var baFrame = document.querySelector("[data-ba-frame]");
   var baRange = document.querySelector("[data-ba-range]");
-  var baBefore = document.querySelector("[data-ba-before]");
-  var baAfterImg = document.querySelector("[data-ba-after-img]");
+  var baSceneImgs = Array.prototype.slice.call(document.querySelectorAll("[data-ba-scene]"));
   var baTabs = Array.prototype.slice.call(document.querySelectorAll(".ba-tab"));
   var metricPsnr = document.querySelector("[data-metric-psnr]");
   var metricSsim = document.querySelector("[data-metric-ssim]");
@@ -240,7 +239,7 @@
 
   function selectScene(key) {
     var scene = scenes[key];
-    if (!scene || !baBefore || !baAfterImg) return;
+    if (!scene || !baSceneImgs.length) return;
 
     baTabs.forEach(function (tab) {
       var active = tab.getAttribute("data-scene") === key;
@@ -248,25 +247,48 @@
       tab.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    if (baFrame) {
-      baFrame.classList.add("is-switching");
-    }
-
-    baBefore.src = scene.src;
-    baBefore.alt = scene.beforeAlt;
-    baAfterImg.src = scene.src;
-    baAfterImg.alt = scene.afterAlt;
+    // Кадры всех сцен уже в DOM: переключаем видимость, а не src,
+    // чтобы картинка не мигала и не исчезала на время загрузки.
+    baSceneImgs.forEach(function (img) {
+      var active = img.getAttribute("data-ba-scene") === key;
+      img.classList.toggle("is-active", active);
+      if (!active) return;
+      img.alt = img.classList.contains("ba__img--before") ? scene.beforeAlt : scene.afterAlt;
+    });
 
     setMetric(metricPsnr, scene.psnr, "dB");
     setMetric(metricSsim, scene.ssim, "");
     setMetric(metricDe, scene.de, "");
     setMetric(metricTime, scene.time, "с");
 
-    window.setTimeout(function () {
-      if (baFrame) baFrame.classList.remove("is-switching");
-    }, 220);
-
     goal("scene_switch", { scene: key });
+  }
+
+  // Предзагрузка кадров при приближении к блоку: иначе при переключении
+  // сцены картинка на мгновение исчезает, пока грузится новый файл.
+  function preloadScenes() {
+    Object.keys(scenes).forEach(function (key) {
+      var img = new Image();
+      img.decoding = "async";
+      img.src = scenes[key].src;
+    });
+  }
+
+  if (ba && "IntersectionObserver" in window) {
+    var scenesObserver = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          preloadScenes();
+          scenesObserver.disconnect();
+          return;
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    scenesObserver.observe(ba);
+  } else {
+    window.setTimeout(preloadScenes, 1200);
   }
 
   baTabs.forEach(function (tab, index) {

@@ -224,21 +224,21 @@
                 <div class="bubble bubble--out bubble--wide">
                   <div class="file-stack">
                     <div class="file">
-                      <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-portrait-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>IMG_3530.CR3</strong>
                         <small>28.4 МБ · 6000×4000</small>
                       </span>
                     </div>
                     <div class="file">
-                      <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-landscape-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>IMG_4822.ARW</strong>
                         <small>26.1 МБ · 6000×4000</small>
                       </span>
                     </div>
                     <div class="file">
-                      <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-product-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>IMG_4823.ARW</strong>
                         <small>18.7 МБ · 5000×3333</small>
@@ -250,21 +250,21 @@
                 <div class="bubble bubble--in bubble--wide">
                   <div class="file-stack">
                     <div class="file">
-                      <img src="assets/img/scene-portrait.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-portrait-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>CLIENT_023_retouched.jpg</strong>
                         <small>14.8 МБ · 6000×4000</small>
                       </span>
                     </div>
                     <div class="file">
-                      <img src="assets/img/scene-landscape.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-landscape-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>CLIENT_023_retouched.jpg</strong>
                         <small>13.6 МБ · 6000×4000</small>
                       </span>
                     </div>
                     <div class="file">
-                      <img src="assets/img/scene-product.svg" alt="" width="34" height="34" loading="eager">
+                      <img src="assets/img/scene-product-thumb.jpg" alt="" width="34" height="34" loading="eager">
                       <span class="file__meta">
                         <strong>CLIENT_023_retouched.jpg</strong>
                         <small>12.8 МБ · 5000×3333</small>
@@ -422,9 +422,9 @@
                   <span class="chip chip--lime">12/12</span>
                 </div>
                 <div class="workspace__thumbs">
-                  <img src="assets/img/scene-portrait.svg" alt="" width="96" height="72" loading="lazy">
-                  <img src="assets/img/scene-landscape.svg" alt="" width="96" height="72" loading="lazy">
-                  <img src="assets/img/scene-product.svg" alt="" width="96" height="72" loading="lazy">
+                  <img src="assets/img/scene-portrait-thumb.jpg" alt="" width="96" height="72" loading="lazy">
+                  <img src="assets/img/scene-landscape-thumb.jpg" alt="" width="96" height="72" loading="lazy">
+                  <img src="assets/img/scene-product-thumb.jpg" alt="" width="96" height="72" loading="lazy">
                   <span class="workspace__thumbs-more">+9</span>
                 </div>
                 <div class="workspace__metrics">
@@ -611,9 +611,14 @@
 
           <div class="ba" data-ba>
             <div class="ba__frame" data-ba-frame style="--pos: 52%">
-              <img class="ba__img ba__img--before" data-ba-before src="assets/img/scene-portrait.svg" alt="Исходное изображение до обработки" width="1200" height="800" loading="lazy">
-              <div class="ba__after" data-ba-after>
-                <img class="ba__img" data-ba-after-img src="assets/img/scene-portrait.svg" alt="Результат обработки после" width="1200" height="800" loading="lazy">
+              <img class="ba__img ba__img--before is-active" data-ba-scene="portrait" src="assets/img/scene-portrait.jpg" alt="Портрет до обработки" width="1200" height="900" loading="lazy">
+              <img class="ba__img ba__img--before" data-ba-scene="landscape" src="assets/img/scene-landscape.jpg" alt="Пейзаж до обработки" width="1200" height="900" loading="lazy">
+              <img class="ba__img ba__img--before" data-ba-scene="product" src="assets/img/scene-product.jpg" alt="Предметная съёмка до обработки" width="1200" height="900" loading="lazy">
+              <div class="ba__grain" aria-hidden="true"></div>
+              <div class="ba__after">
+                <img class="ba__img is-active" data-ba-scene="portrait" src="assets/img/scene-portrait.jpg" alt="Портрет после обработки" width="1200" height="900" loading="lazy">
+                <img class="ba__img" data-ba-scene="landscape" src="assets/img/scene-landscape.jpg" alt="Пейзаж после обработки" width="1200" height="900" loading="lazy">
+                <img class="ba__img" data-ba-scene="product" src="assets/img/scene-product.jpg" alt="Предметная съёмка после обработки" width="1200" height="900" loading="lazy">
               </div>
               <span class="ba__label ba__label--before">ДО</span>
               <span class="ba__label ba__label--after">ПОСЛЕ</span>
@@ -909,6 +914,14 @@ job = res.json()
         <span>© <span data-year>2026</span> PhotoQualy. Обработка изображений без ИИ.</span>
         <span class="mono">PSNR · SSIM · API</span>
       </div>
+
+      <p class="site-footer__credits">
+        Демо-фото:
+        <a href="https://commons.wikimedia.org/wiki/File:Shadowed_Portrait_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">WillSpirit SBLN</a> (CC0),
+        <a href="https://commons.wikimedia.org/wiki/File:Colorful_idyllic_sunset_landscape_at_lake_Lipno.jpg" target="_blank" rel="noopener noreferrer">Jan Fidler</a> (CC BY 2.0),
+        <a href="https://commons.wikimedia.org/wiki/File:Headphones_(219748761).jpeg" target="_blank" rel="noopener noreferrer">Vladislav Pashaiev</a> (CC BY 3.0).
+        Кадрировано до 4:3.
+      </p>
     </div>
   </footer>
 
